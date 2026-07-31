@@ -1,0 +1,43 @@
+.tag-filter{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.tag-btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:var(--bg-secondary);
+
+    color:var(--text-secondary);
+
+    transition:.3s;
+
+}
+
+.tag-btn:hover{
+
+    background:var(--accent);
+
+    color:white;
+
+}
+
+.tag-btn.active{
+
+    background:var(--accent);
+
+    color:white;
+
+}
