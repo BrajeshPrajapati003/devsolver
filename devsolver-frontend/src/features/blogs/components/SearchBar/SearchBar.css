@@ -1,0 +1,48 @@
+.search-bar{
+    position:relative;
+    width:100%;
+}
+
+.search-bar input{
+
+    width:100%;
+
+    padding:14px 18px 14px 50px;
+
+    border:1px solid var(--border-color);
+
+    border-radius:12px;
+
+    background:var(--bg-secondary);
+
+    color:var(--text-primary);
+
+    font-size:1rem;
+
+    transition:.3s;
+
+}
+
+.search-bar input:focus{
+
+    outline:none;
+
+    border-color:var(--accent);
+
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+
+}
+
+.search-icon{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:1rem;
+
+}
