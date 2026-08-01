@@ -1,0 +1,33 @@
+.create-blog{
+
+    padding:80px 0;
+
+}
+
+.create-blog h1{
+
+    margin-bottom:40px;
+
+}
+
+.blog-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:18px;
+
+    margin-top:40px;
+
+}
+
+@media(max-width:768px){
+
+.blog-actions{
+
+flex-direction:column;
+
+}
+
+}
