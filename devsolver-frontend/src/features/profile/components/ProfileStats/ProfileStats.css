@@ -1,0 +1,41 @@
+.profile-stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    margin:40px 0;
+
+}
+
+.profile-stat{
+
+    padding:30px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    background:var(--bg-secondary);
+
+    border:1px solid var(--border-color);
+
+}
+
+.profile-stat h2{
+
+    color:var(--accent);
+
+    font-size:2rem;
+
+}
+
+.profile-stat p{
+
+    margin-top:10px;
+
+    color:var(--text-secondary);
+
+}

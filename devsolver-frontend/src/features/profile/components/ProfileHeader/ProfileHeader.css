@@ -1,0 +1,37 @@
+.profile-header{
+
+    text-align:center;
+
+    padding:50px;
+
+    background:var(--bg-secondary);
+
+    border-radius:18px;
+
+    border:1px solid var(--border-color);
+
+}
+
+.profile-header h1{
+
+    margin-top:20px;
+
+}
+
+.profile-header span{
+
+    display:block;
+
+    margin-top:8px;
+
+    color:var(--accent);
+
+}
+
+.profile-header p{
+
+    margin-top:12px;
+
+    color:var(--text-secondary);
+
+}
