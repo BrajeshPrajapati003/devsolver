@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import "./Blogs.css";
 
@@ -24,7 +25,10 @@ const tags = [
   "Java",
 ];
 
+
 const Blogs = () => {
+
+  const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
 
@@ -135,6 +139,7 @@ const Blogs = () => {
                   <BlogCard
                     key={blog.id}
                     {...blog}
+                    onClick={() => navigate(`/blogs/${blog.id}`)}
                   />
                 ))
 
