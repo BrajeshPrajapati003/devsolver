@@ -1,0 +1,78 @@
+.markdown-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.markdown-editor label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.markdown-editor textarea {
+
+    width: 100%;
+    min-height: 420px;
+
+    padding: 18px;
+
+    resize: vertical;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    background: var(--bg-secondary);
+
+    color: var(--text-primary);
+
+    font-size: 1rem;
+    line-height: 1.8;
+
+    font-family: inherit;
+
+    transition: .3s;
+
+}
+
+.markdown-editor textarea:focus {
+
+    outline: none;
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 4px rgba(59,130,246,.15);
+
+}
+
+.markdown-editor textarea::placeholder {
+
+    color: var(--text-secondary);
+
+}
+
+.editor-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: var(--text-secondary);
+
+    font-size: .9rem;
+
+}
+
+@media(max-width:768px){
+
+.editor-footer{
+
+flex-direction:column;
+align-items:flex-start;
+gap:8px;
+
+}
+
+}

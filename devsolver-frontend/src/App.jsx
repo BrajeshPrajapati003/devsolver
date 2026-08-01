@@ -5,6 +5,7 @@ import Login from "./pages/Login/Login";
 import Signup from "./pages/Signup/Signup";
 import Blogs from "./pages/Blogs/Blogs";
 import BlogDetails from "./pages/BlogDetails/BlogDetails";
+import CreateBlog from "./pages/CreateBlog/CreateBlog";
 import NotFound from "./pages/NotFound/NotFound";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:id" element={<BlogDetails />} />
+        <Route path="/create-blog" element={<CreateBlog />} />
 
         {/* Catch all invalid URLs */}
         <Route path="*" element={<NotFound />} />
