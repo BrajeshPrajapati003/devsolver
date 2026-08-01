@@ -2,6 +2,8 @@ import "./BlogContent.css";
 
 import { Avatar, Chip } from "../../../../components/ui";
 
+import BlogActions from "../BlogActions/BlogActions";
+
 const BlogContent = ({ blog }) => {
 
     return (
@@ -66,6 +68,10 @@ const BlogContent = ({ blog }) => {
                 </p>
 
             </div>
+
+            <BlogActions 
+              initialLikes={blog.likes}
+            />
 
         </article>
 

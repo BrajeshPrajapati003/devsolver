@@ -1,0 +1,63 @@
+.comment-card{
+
+    padding:24px;
+
+    border:1px solid var(--border-color);
+
+    border-radius:14px;
+
+    background:#111827;
+
+}
+
+.comment-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.comment-user{
+
+    display:flex;
+
+    gap:14px;
+
+    align-items:center;
+
+}
+
+.comment-user p{
+
+    color:var(--text-secondary);
+
+    font-size:.9rem;
+
+}
+
+.comment-content{
+
+    line-height:1.8;
+
+    margin-bottom:18px;
+
+}
+
+.comment-footer button{
+
+    background:none;
+
+    border:none;
+
+    color:var(--accent);
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}

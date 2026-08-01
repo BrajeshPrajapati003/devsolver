@@ -1,0 +1,35 @@
+.comment-form{
+
+    margin-top:35px;
+
+}
+
+.comment-form textarea{
+
+    width:100%;
+
+    min-height:140px;
+
+    resize:vertical;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    border:1px solid var(--border-color);
+
+    background:var(--bg-secondary);
+
+    color:var(--text-primary);
+
+    margin-bottom:20px;
+
+}
+
+.comment-form textarea:focus{
+
+    outline:none;
+
+    border-color:var(--accent);
+
+}
