@@ -1,0 +1,125 @@
+.account-actions{
+
+    margin-top:60px;
+
+}
+
+.account-actions h2{
+
+    margin-bottom:10px;
+
+}
+
+.account-actions>p{
+
+    color:var(--text-secondary);
+
+    margin-bottom:30px;
+
+}
+
+.actions-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.action-card{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px 28px;
+
+    border-radius:16px;
+
+    border:1px solid var(--border-color);
+
+    background:var(--bg-secondary);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.action-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--accent);
+
+}
+
+.action-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.action-icon{
+
+    font-size:1.8rem;
+
+}
+
+.action-left h3{
+
+    margin-bottom:6px;
+
+}
+
+.action-left p{
+
+    color:var(--text-secondary);
+
+}
+
+.action-arrow{
+
+    font-size:1.5rem;
+
+    color:var(--accent);
+
+}
+
+.action-card.danger:hover{
+
+    border-color:#ef4444;
+
+}
+
+.action-card.danger .action-arrow{
+
+    color:#ef4444;
+
+}
+
+@media(max-width:768px){
+
+.action-card{
+
+align-items:flex-start;
+
+}
+
+.action-arrow{
+
+display:none;
+
+}
+
+}
