@@ -5,6 +5,7 @@ import MainLayout from "../../components/layout/MainLayout/MainLayout";
 import ProfileHeader from "../../features/profile/components/ProfileHeader/ProfileHeader";
 import ProfileStats from "../../features/profile/components/ProfileStats/ProfileStats";
 import MyBlogs from "../../features/profile/components/MyBlogs/MyBlogs";
+import AccountActions from "../../features/profile/components/AccountActions/AccountActions";
 
 const Profile = () => {
 
@@ -21,6 +22,8 @@ const Profile = () => {
           <ProfileStats />
 
           <MyBlogs />
+
+          <AccountActions />
 
         </div>
 
