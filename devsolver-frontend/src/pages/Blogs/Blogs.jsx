@@ -12,7 +12,7 @@ import blogs from "../../data/blogs";
 import BlogCard from "../../features/blogs/components/BlogCard/BlogCard";
 import SearchBar from "../../features/blogs/components/SearchBar/SearchBar";
 import TagFilter from "../../features/blogs/components/TagFilter/TagFilter";
-import SortDropdown from "../../features/blogs/components/SortDropdown/SortDropdown";
+import SortDropdown from "../../features/blogs/components/SortDropDown/SortDropdown";
 import FeaturedBlog from "../../features/blogs/components/FeaturedBlog/FeaturedBlog";
 import StatsSection from "../../features/blogs/components/StatsSection/StatsSection";
 

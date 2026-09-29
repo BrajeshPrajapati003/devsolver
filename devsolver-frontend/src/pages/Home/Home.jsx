@@ -1,5 +1,5 @@
 // import Navbar from "../../components/layout/Navbar/Navbar";
-import Hero from "../../components/home/Hero/Hero";
+import Hero from "../../components/Home/Hero/Hero";
 import Features from "../../components/Home/Features/Features";
 import HowItWorks from "../../components/Home/HowItWorks/HowItWorks";
 import Stats from "../../components/Home/Stats/Stats";
