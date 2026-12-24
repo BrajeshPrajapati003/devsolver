@@ -1,3 +1,39 @@
+<<<<<<< HEAD
+# Environment
+.env
+.env.*
+
+# Uploads
+uploads/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Maven
+target/
+
+# Gradle
+build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+
+
+=======
+.env
+*.env
+.env.*
+
+>>>>>>> 63494a9390f2a9055656bc1d7f5e21e9b5130eeb
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -14,7 +50,7 @@ target/
 .sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -31,3 +67,4 @@ build/
 
 ### VS Code ###
 .vscode/
+.env.local

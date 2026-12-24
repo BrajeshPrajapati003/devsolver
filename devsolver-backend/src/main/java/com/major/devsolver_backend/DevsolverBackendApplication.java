@@ -9,5 +9,4 @@ public class DevsolverBackendApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DevsolverBackendApplication.class, args);
 	}
-
 }
