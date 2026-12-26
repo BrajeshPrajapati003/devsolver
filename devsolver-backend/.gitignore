@@ -1,23 +1,30 @@
-<<<<<<< HEAD
-# Environment
+# Environment files
 .env
 .env.*
+*.env
 
 # Uploads
 uploads/
 
-# IntelliJ
+# IntelliJ IDEA
 .idea/
 *.iml
+*.iws
+*.ipr
 
 # VS Code
 .vscode/
 
 # Maven
 target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
 
 # Gradle
 build/
+!**/src/main/**/build/
+!**/src/test/**/build/
 
 # Logs
 *.log
@@ -26,21 +33,7 @@ build/
 .DS_Store
 Thumbs.db
 
-
-
-=======
-.env
-*.env
-.env.*
-
->>>>>>> 63494a9390f2a9055656bc1d7f5e21e9b5130eeb
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
+# Spring Tool Suite
 .apt_generated
 .classpath
 .factorypath
@@ -49,22 +42,12 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea/
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
-.vscode/
-.env.local
+# Other
+HELP.md

@@ -1,3 +1,4 @@
+
 server:
   port: 8080
 
@@ -5,6 +6,7 @@ spring:
   output:
     ansi:
       enabled: always
+
   profiles:
     active: dev
 
@@ -12,10 +14,8 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-#    driver-class-name: org.postgresql.Driver
 
   jpa:
-#    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true
@@ -28,21 +28,19 @@ spring:
 
   web:
     resources:
-      static-locations: file:uploads/ # configure static file access
+      static-locations: file:uploads/
 
   servlet:
     multipart:
       max-file-size: 5MB
-      max-request-size: 5MB # configure multipart limits
-
+      max-request-size: 5MB
 
   ai:
-    openai:
-      api-key: ${GEMINI_API_KEY}
-      base-url: ${GEMINI_BASE_URL:OLLAMA_BASE_URL}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
         options:
-          model: ${GEMINI_MODEL:SMOLLM2_MODEL}
+          model: ${OLLAMA_MODEL:llama3.2}
 
   security:
     user:
