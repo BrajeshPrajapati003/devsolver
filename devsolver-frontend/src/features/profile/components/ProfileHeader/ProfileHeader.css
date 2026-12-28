@@ -35,3 +35,76 @@
     color:var(--text-secondary);
 
 }
+
+
+.profile-edit-button,
+.profile-edit-actions button {
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.profile-edit-form {
+    max-width: 450px;
+    margin: 25px auto 0;
+    text-align: left;
+}
+
+.profile-edit-form label {
+    display: block;
+    margin: 15px 0 8px;
+    color: var(--text-primary);
+}
+
+.profile-edit-form input,
+.profile-edit-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.profile-edit-form textarea {
+    resize: vertical;
+}
+
+.bio-counter {
+    text-align: right;
+    font-size: 12px;
+}
+
+.profile-edit-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-edit-actions button:last-child {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.profile-edit-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.profile-message {
+    font-size: 14px;
+}
+
+.profile-message.error {
+    color: #ef4444;
+}
+
+.profile-message.success {
+    color: #22c55e;
+}
