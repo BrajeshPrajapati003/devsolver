@@ -1,16 +1,16 @@
+
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:8080/api/v1",
+  baseURL: "http://localhost:8080/api",
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// Request Interceptor
+// Attach JWT to authenticated requests.
 api.interceptors.request.use(
   (config) => {
-
     const token = localStorage.getItem("token");
 
     if (token) {
@@ -18,30 +18,20 @@ api.interceptors.request.use(
     }
 
     return config;
-
   },
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor
+// Handle unauthorized responses.
 api.interceptors.response.use(
-
   (response) => response,
-
   (error) => {
-
     if (error.response?.status === 401) {
-
-      console.log("Unauthorized");
-
-      // We'll add refresh token logic later.
-
+      console.warn("Unauthorized request.");
     }
 
     return Promise.reject(error);
-
   }
-
 );
 
 export default api;

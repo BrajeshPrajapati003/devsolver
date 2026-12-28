@@ -1,10 +1,20 @@
-import { Link } from "react-router-dom";
+
+import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 import Logo from "../../ui/Logo/Logo";
 import Button from "../../ui/Button/Button";
+import useAuth from "../../../context/useAuth";
 
 const Navbar = () => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <header className="navbar">
       <div className="container navbar-container">
@@ -17,13 +27,29 @@ const Navbar = () => {
         </nav>
 
         <div className="nav-buttons">
-          <Link to="/login">
-            <Button text="Login" variant="outline" />
-          </Link>
+          {user ? (
+            <>
+              <Link to="/profile">
+                {user.username || "My Profile"}
+              </Link>
 
-          <Link to="/signup">
-            <Button text="Sign Up" />
-          </Link>
+              <Button
+                text="Logout"
+                variant="outline"
+                onClick={handleLogout}
+              />
+            </>
+          ) : (
+            <>
+              <Link to="/login">
+                <Button text="Login" variant="outline" />
+              </Link>
+
+              <Link to="/signup">
+                <Button text="Sign Up" />
+              </Link>
+            </>
+          )}
         </div>
 
       </div>
