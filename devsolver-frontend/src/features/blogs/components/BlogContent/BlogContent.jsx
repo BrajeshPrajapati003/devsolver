@@ -54,7 +54,9 @@ const BlogContent = ({ blog }) => {
             </div>
 
             <BlogActions
-                initialLikes={blog.upvotes ?? 0}
+                postId={blog.id}
+                initialUpvotes={blog.upvotes ?? 0}
+                initialDownvotes={blog.downvotes ?? 0}
             />
 
         </article>
