@@ -61,4 +61,14 @@ public class VoteService {
         return (User) auth.getPrincipal();
     }
 
+    public VoteType getMyVote(Long postId) {
+
+    User user = getAuthenticatedUser();
+
+    return voteRepository
+            .findByUserIdAndPostId(user.getId(), postId)
+            .map(Vote::getType)
+            .orElse(null);
+}
+
 }
