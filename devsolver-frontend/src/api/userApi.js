@@ -32,3 +32,6 @@ export const getUserProfile = (username) => {
     return api.get(`/users/${username}`);
 
 };
+
+export const getMyPosts = (params) =>
+  api.get("/users/me/posts", { params });
