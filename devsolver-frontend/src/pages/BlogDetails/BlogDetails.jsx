@@ -1,54 +1,59 @@
+
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import "./BlogDetails.css";
 
 import MainLayout from "../../components/layout/MainLayout/MainLayout";
 
-import blogs from "../../data/blogs";
+import { getPostById } from "../../api/postApi";
 
 import BlogContent from "../../features/blogs/components/BlogContent/BlogContent";
 import CommentSection from "../../features/blogs/components/CommentSection/CommentSection";
 
 const BlogDetails = () => {
-
     const { id } = useParams();
 
-    const blog = blogs.find(
-        blog => blog.id === Number(id)
-    );
+    const [blog, setBlog] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    if (!blog) {
+    useEffect(() => {
+        const fetchBlog = async () => {
+            try {
+                const response = await getPostById(id);
+                setBlog(response.data);
+            } catch (err) {
+                console.error("Failed to fetch blog:", err);
+                setError("Blog not found or unable to load.");
+            } finally {
+                setLoading(false);
+            }
+        };
 
-        return (
-            <MainLayout>
-                <div className="container">
-                    <h2>Blog not found.</h2>
-                </div>
-            </MainLayout>
-        );
-
-    }
+        fetchBlog();
+    }, [id]);
 
     return (
-
         <MainLayout>
-
             <section className="blog-details">
-
                 <div className="container">
 
-                    <BlogContent blog={blog} />
+                    {loading && <p>Loading blog...</p>}
 
-                    <CommentSection />
+                    {error && <h2>{error}</h2>}
+
+                    {!loading && !error && blog && (
+                        <>
+                            <BlogContent blog={blog} />
+                            <CommentSection />
+                        </>
+                    )}
 
                 </div>
-
             </section>
-
         </MainLayout>
-
     );
-
 };
 
 export default BlogDetails;
