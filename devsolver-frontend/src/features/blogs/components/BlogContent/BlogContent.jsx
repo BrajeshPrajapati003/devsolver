@@ -1,3 +1,4 @@
+
 import "./BlogContent.css";
 
 import { Avatar, Chip } from "../../../../components/ui";
@@ -6,77 +7,58 @@ import BlogActions from "../BlogActions/BlogActions";
 
 const BlogContent = ({ blog }) => {
 
-    return (
+    const author = {
+        name: blog.author,
+        username: blog.author,
+    };
 
+    return (
         <article className="blog-content-page">
 
             <h1>{blog.title}</h1>
 
             <div className="blog-author-row">
 
-                <Avatar
-                    name={blog.author.name}
-                />
+                <Avatar name={author.name} />
 
                 <div>
-
-                    <strong>
-                        {blog.author.name}
-                    </strong>
-
-                    <p>
-                        @{blog.author.username}
-                    </p>
-
+                    <strong>{author.name}</strong>
+                    <p>@{author.username}</p>
                 </div>
 
             </div>
 
             <div className="blog-meta-row">
 
-                <span>❤️ {blog.likes}</span>
+                <span>⬆️ {blog.upvotes ?? 0}</span>
 
-                <span>💬 {blog.comments}</span>
-
-                <span>🕒 {blog.createdAt}</span>
+                <span>⬇️ {blog.downvotes ?? 0}</span>
 
             </div>
 
             <div className="blog-tags-row">
 
-                {blog.tags.map(tag => (
-
+                {(blog.tags || []).map(tag => (
                     <Chip
                         key={tag}
                         label={tag}
                     />
-
                 ))}
 
             </div>
 
             <div className="blog-body">
 
-                <p>{blog.excerpt}</p>
-
-                <p>
-
-                    This is where the complete blog
-                    content will appear after we
-                    connect the backend.
-
-                </p>
+                <p>{blog.content}</p>
 
             </div>
 
-            <BlogActions 
-              initialLikes={blog.likes}
+            <BlogActions
+                initialLikes={blog.upvotes ?? 0}
             />
 
         </article>
-
     );
-
 };
 
 export default BlogContent;

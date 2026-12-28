@@ -35,6 +35,7 @@ function App() {
           }
         />
       <Route path="/blogs" element={<Blogs />} />
+      <Route path="/problems" element={<Blogs />} />
       <Route path="/blogs/:id" element={<BlogDetails />} />
 
       <Route

@@ -6,12 +6,14 @@ import Stats from "../../components/Home/Stats/Stats";
 import CTA from "../../components/Home/CTA/CTA";
 // import Footer from "../../components/layout/Footer/Footer";
 import MainLayout from "../../components/layout/MainLayout/MainLayout";
+import LatestBlogs from "../../features/blogs/components/LatestBlogs/LatestBlogs";
 
 const Home = () => {
   return (
     <>
       <MainLayout>
       <Hero />
+      <LatestBlogs />
       <Features />
       <HowItWorks />
       <Stats />
