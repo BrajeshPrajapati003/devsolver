@@ -8,6 +8,7 @@ import ProfileHeader from "../../features/profile/components/ProfileHeader/Profi
 import ProfileStats from "../../features/profile/components/ProfileStats/ProfileStats";
 import MyBlogs from "../../features/profile/components/MyBlogs/MyBlogs";
 import AccountActions from "../../features/profile/components/AccountActions/AccountActions";
+import SavedBlogs from "../../features/profile/components/SavedBlogs/SavedBlogs";
 
 import { getCurrentUser } from "../../api/userApi";
 
@@ -54,6 +55,8 @@ const Profile = () => {
               <ProfileStats />
 
               <MyBlogs />
+
+              <SavedBlogs />
 
               <AccountActions />
             </>
