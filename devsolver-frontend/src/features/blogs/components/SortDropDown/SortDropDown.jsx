@@ -12,10 +12,6 @@ const SortDropdown = ({
     >
       <option value="latest">Latest</option>
       <option value="oldest">Oldest</option>
-      <option value="likes">Most Liked</option>
-      <option value="comments">
-        Most Commented
-      </option>
     </select>
   );
 };

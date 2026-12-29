@@ -181,17 +181,38 @@ public class PostService {
                 .map(this::mapToPostResponse);
     }
 
+    // Search posts by keyword and/or tag
+        public Page<PostResponse> searchPosts(
+                String search,
+                String tag,
+                Pageable pageable
+        ) {
+            String normalizedSearch = (search == null || search.isBlank())
+                    ? ""
+                    : search.trim();
 
-    // Map Post entity to PostResponse
-    private PostResponse mapToPostResponse(Post post) {
+            String normalizedTag = (tag == null || tag.isBlank())
+                    ? ""
+                    : tag.trim().toLowerCase();
 
-        Long upvotes = voteRepository.countByPostIdAndType(
-                post.getId(), VoteType.UPVOTE
-        );
+            return postRepository.searchPosts(
+                    normalizedSearch,
+                    normalizedTag,
+                    pageable
+            ).map(this::mapToPostResponse);
+        }
 
-        Long downvotes = voteRepository.countByPostIdAndType(
-                post.getId(), VoteType.DOWNVOTE
-        );
+
+            // Map Post entity to PostResponse
+            private PostResponse mapToPostResponse(Post post) {
+
+                Long upvotes = voteRepository.countByPostIdAndType(
+                        post.getId(), VoteType.UPVOTE
+                );
+
+                Long downvotes = voteRepository.countByPostIdAndType(
+                        post.getId(), VoteType.DOWNVOTE
+                );
 
         Set<String> tagNames = post.getTags() == null
                 ? Set.of()
