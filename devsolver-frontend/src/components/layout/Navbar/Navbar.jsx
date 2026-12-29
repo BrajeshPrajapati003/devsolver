@@ -5,6 +5,7 @@ import "./Navbar.css";
 import Logo from "../../ui/Logo/Logo";
 import Button from "../../ui/Button/Button";
 import useAuth from "../../../context/useAuth";
+import NotificationBell from "../NotificationBell/NotificationBell";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -29,6 +30,8 @@ const Navbar = () => {
         <div className="nav-buttons">
           {user ? (
             <>
+              <NotificationBell />
+
               <Link to="/profile">
                 {user.username || "My Profile"}
               </Link>
