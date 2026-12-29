@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./Blogs.css";
 
 import MainLayout from "../../components/layout/MainLayout/MainLayout";
-
 import { EmptyState } from "../../components/ui";
 
-import blogs from "../../data/blogs";
+import { getAllPosts } from "../../api/postApi";
 
 import BlogCard from "../../features/blogs/components/BlogCard/BlogCard";
 import SearchBar from "../../features/blogs/components/SearchBar/SearchBar";
@@ -25,139 +25,162 @@ const tags = [
   "Java",
 ];
 
-
 const Blogs = () => {
-
   const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
-
   const [selectedTag, setSelectedTag] = useState("All");
-
   const [sort, setSort] = useState("latest");
 
-  const filteredBlogs = useMemo(() => {
-  let result = [...blogs];
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // Search
-  if (search.trim()) {
-    result = result.filter(
-      (blog) =>
-        blog.title.toLowerCase().includes(search.toLowerCase()) ||
-        blog.excerpt.toLowerCase().includes(search.toLowerCase()) ||
-        blog.author.name.toLowerCase().includes(search.toLowerCase())
-    );
-  }
+  const [page, setPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
+  const pageSize = 10;
 
-  // Tag Filter
-  if (selectedTag !== "All") {
-    result = result.filter((blog) =>
-      blog.tags.includes(selectedTag)
-    );
-  }
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const fetchBlogs = async () => {
+        try {
+          setLoading(true);
+          setError("");
 
-  // Sorting
-  switch (sort) {
-    case "likes":
-      result.sort((a, b) => b.likes - a.likes);
-      break;
+          const response = await getAllPosts({
+            page,
+            size: pageSize,
+            search: search.trim() || undefined,
+            tag: selectedTag === "All" ? undefined : selectedTag,
+            sort: sort === "oldest"
+              ? "createdAt,asc"
+              : "createdAt,desc",
+          });
 
-    case "comments":
-      result.sort((a, b) => b.comments - a.comments);
-      break;
+          setBlogs(response.data.content || []);
+          setTotalPages(response.data.totalPages || 0);
+        } catch (err) {
+          console.error("Failed to fetch blogs:", err);
+          setError("Unable to load blogs. Please try again.");
+        } finally {
+          setLoading(false);
+        }
+      };
 
-    case "oldest":
-      result.reverse();
-      break;
+      fetchBlogs();
+    }, 300);
 
-    default:
-      break;
-  }
+    return () => clearTimeout(timer);
+  }, [search, selectedTag, sort, page]);
 
-  return result;
-}, [search, selectedTag, sort]);
+  const handleSearchChange = (e) => {
+    setSearch(e.target.value);
+    setPage(0);
+  };
+
+  const handleTagSelect = (tag) => {
+    setSelectedTag(tag);
+    setPage(0);
+  };
+
+  const handleSortChange = (e) => {
+    setSort(e.target.value);
+    setPage(0);
+  };
 
   return (
     <MainLayout>
-
       <section className="blogs-page">
-
         <div className="container">
 
           <div className="blogs-header">
-
             <h1>Community Blogs</h1>
-
-            <p>
-              Discover articles shared by developers.
-            </p>
+            <p>Discover articles shared by developers.</p>
 
             <p className="blogs-count">
-              {filteredBlogs.length} blog
-              {filteredBlogs.length !== 1 ? "s" : ""} found
+              {loading ? "Loading blogs..." : `${blogs.length} blogs on this page`}
             </p>
-
           </div>
 
           <StatsSection />
-
           <FeaturedBlog />
 
           <div className="blogs-toolbar">
-
             <SearchBar
               value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
+              onChange={handleSearchChange}
             />
 
             <SortDropdown
               value={sort}
-              onChange={(e) =>
-                setSort(e.target.value)
-              }
+              onChange={handleSortChange}
             />
-
           </div>
 
           <TagFilter
             tags={tags}
             selectedTag={selectedTag}
-            onSelect={setSelectedTag}
+            onSelect={handleTagSelect}
           />
 
-          <h2 className="section-title">
-            Latest Blogs
-          </h2>
+          <h2 className="section-title">Community Blogs</h2>
 
-          <div className="blogs-list">
+          {loading && <p>Loading blogs...</p>}
 
-            {filteredBlogs.length > 0 ? (
+          {!loading && error && (
+            <p className="blogs-error">{error}</p>
+          )}
 
-                filteredBlogs.map((blog) => (
-                  <BlogCard
-                    key={blog.id}
-                    {...blog}
-                    onClick={() => navigate(`/blogs/${blog.id}`)}
-                  />
-                ))
+          {!loading && !error && blogs.length === 0 && (
+            <EmptyState
+              title="No blogs found"
+              subtitle="Try another search or tag."
+            />
+          )}
 
-              ) : (
-
-                <EmptyState
-                  title="No blogs found"
-                  subtitle="Try another search or tag."
+          {!loading && !error && blogs.length > 0 && (
+            <div className="blogs-list">
+              {blogs.map((blog) => (
+                <BlogCard
+                  key={blog.id}
+                  title={blog.title}
+                  excerpt={blog.aiSummary || blog.content}
+                  author={{
+                    name: blog.author,
+                    username: blog.author,
+                  }}
+                  tags={blog.tags || []}
+                  upvotes={blog.upvotes}
+                  onClick={() => navigate(`/blogs/${blog.id}`)}
                 />
+              ))}
+            </div>
+          )}
 
-              )}
+          {!loading && totalPages > 1 && (
+            <div className="pagination">
+              <button
+                disabled={page === 0}
+                onClick={() => setPage((prev) => prev - 1)}
+              >
+                Previous
+              </button>
 
-          </div>
+              <span>
+                Page {page + 1} of {totalPages}
+              </span>
+
+              <button
+                disabled={page >= totalPages - 1}
+                onClick={() => setPage((prev) => prev + 1)}
+              >
+                Next
+              </button>
+            </div>
+          )}
 
         </div>
-
       </section>
-
     </MainLayout>
   );
 };
