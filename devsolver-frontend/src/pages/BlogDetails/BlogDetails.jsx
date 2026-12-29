@@ -46,7 +46,7 @@ const BlogDetails = () => {
                     {!loading && !error && blog && (
                         <>
                             <BlogContent blog={blog} />
-                            <CommentSection />
+                            <CommentSection postId={blog.id} />
                         </>
                     )}
 

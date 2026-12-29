@@ -48,16 +48,20 @@
 
 }
 
-.comment-footer button{
+.comment-footer {
+    display: flex;
+    justify-content: flex-end;
+}
 
-    background:none;
+.comment-footer .delete-comment-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
 
-    border:none;
-
-    color:var(--accent);
-
-    cursor:pointer;
-
-    font-weight:600;
-
+.comment-footer .delete-comment-btn:hover {
+    color: #dc2626;
 }
