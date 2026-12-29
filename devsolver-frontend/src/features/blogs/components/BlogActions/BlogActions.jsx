@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import "./BlogActions.css";
 
 import { voteOnPost, getMyVote } from "../../../../api/postApi";
+import {
+  toggleBookmark,
+  getMyBookmarks
+} from "../../../../api/bookmarkApi";
 
 const BlogActions = ({
   postId,
@@ -18,10 +22,10 @@ const BlogActions = ({
   const [bookmarked, setBookmarked] = useState(false);
   const [voting, setVoting] = useState(false);
 
-  useEffect(() => {
-    setUpvotes(initialUpvotes);
-    setDownvotes(initialDownvotes);
-  }, [initialUpvotes, initialDownvotes]);
+  // useEffect(() => {
+  //   setUpvotes(initialUpvotes);
+  //   setDownvotes(initialDownvotes);
+  // }, [initialUpvotes, initialDownvotes]);
 
   useEffect(() => {
     const fetchMyVote = async () => {
@@ -37,6 +41,32 @@ const BlogActions = ({
       fetchMyVote();
     }
   }, [postId]);
+
+  useEffect(() => {
+  const fetchBookmarks = async () => {
+    try {
+      const response = await getMyBookmarks({
+        page: 0,
+        size: 100,
+      });
+
+      const bookmarks = response.data.content || [];
+
+      const isBookmarked = bookmarks.some(
+        (bookmark) => bookmark.id === Number(postId)
+      );
+
+      setBookmarked(isBookmarked);
+
+    } catch (error) {
+      console.error("Failed to fetch bookmarks:", error);
+    }
+  };
+
+  if (postId) {
+    fetchBookmarks();
+  }
+}, [postId]);
 
   const handleVote = async (type) => {
 
@@ -83,9 +113,27 @@ const BlogActions = ({
     }
   };
 
-  const handleBookmark = () => {
-    setBookmarked(!bookmarked);
-  };
+  const handleBookmark = async () => {
+  try {
+    const response = await toggleBookmark(postId);
+
+    const message = response.data;
+
+    if (message === "Bookmarked!") {
+      setBookmarked(true);
+    } else if (message === "Bookmark removed!") {
+      setBookmarked(false);
+    }
+
+  } catch (error) {
+    console.error("Bookmark action failed:", error);
+
+    alert(
+      error.response?.data?.message ||
+      "Unable to update bookmark. Please try again."
+    );
+  }
+};
 
   const handleShare = async () => {
 
