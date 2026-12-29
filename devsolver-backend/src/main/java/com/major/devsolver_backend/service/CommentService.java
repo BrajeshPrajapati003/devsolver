@@ -63,7 +63,7 @@ public class CommentService {
             throw new UnauthorizedException("You cannot delete this comment!");
         }
 
-        commentRepository.save(comment);
+        commentRepository.delete(comment);
     }
 
     // Get comments for post
