@@ -47,6 +47,15 @@ function App() {
         }
       />
 
+      <Route 
+        path="/edit-blog/:id"
+        element={
+          <ProtectedRoute>
+            <CreateBlog />
+          </ProtectedRoute>
+        }
+      />
+
       <Route
         path="/profile"
         element={
