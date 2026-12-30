@@ -73,3 +73,37 @@
     margin-bottom:20px;
 
 }
+
+.blog-owner-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.blog-owner-actions button {
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.blog-owner-actions button:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.blog-owner-actions button:last-child {
+    background: transparent;
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.blog-owner-actions button:last-child:hover {
+    background: #ef4444;
+    color: white;
+}

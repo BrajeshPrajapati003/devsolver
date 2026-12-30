@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./CreateBlogForm.css";
@@ -12,9 +12,9 @@ import TagInput from "../TagInput/TagInput";
 import EditorToolbar from "../EditorToolbar/EditorToolbar";
 import AITools from "../AITools/AITools";
 
-import { createPost } from "../../../../api/postApi";
+import { createPost, getPostById, updatePost } from "../../../../api/postApi";
 
-const CreateBlogForm = () => {
+const CreateBlogForm = ({ postId }) => {
   const navigate = useNavigate();
 
   const [title, setTitle] = useState("");
@@ -23,6 +23,31 @@ const CreateBlogForm = () => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+  if (!postId) return;
+
+  const fetchPost = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await getPostById(postId);
+      const post = response.data;
+
+      setTitle(post.title || "");
+      setContent(post.content || "");
+      setTags(post.tags || []);
+    } catch (err) {
+      console.error("Failed to load post:", err);
+      setError("Unable to load blog for editing.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchPost();
+}, [postId]);
 
   const handleToolbarAction = (action) => {
     switch (action) {
@@ -83,13 +108,21 @@ const CreateBlogForm = () => {
     try {
       setLoading(true);
 
-      const response = await createPost({
-        title: title.trim(),
-        content: content.trim(),
-        tags,
-      });
+    let response;
 
-      navigate(`/blogs/${response.data.id}`);
+    const postData = {
+      title: title.trim(),
+      content: content.trim(),
+      tags,
+    };
+
+    if (postId) {
+      response = await updatePost(postId, postData);
+    } else {
+      response = await createPost(postData);
+    }
+
+navigate(`/blogs/${response.data.id}`);
     } catch (err) {
       console.error("Failed to publish blog:", err);
 
@@ -105,7 +138,7 @@ const CreateBlogForm = () => {
   return (
     <section className="create-blog">
       <div className="container">
-        <h1>Create New Blog</h1>
+        <h1>{postId ? "Edit Blog" : "Create New Blog"}</h1>
 
         <Input
           label="Title"
@@ -140,7 +173,11 @@ const CreateBlogForm = () => {
           />
 
           <Button
-            text={loading ? "Publishing..." : "Publish Blog"}
+            text={
+              loading
+                ? (postId ? "Saving Changes..." : "Publishing...")
+                : (postId ? "Update Blog" : "Publish Blog")
+            }
             onClick={handlePublish}
             disabled={loading}
           />

@@ -15,3 +15,9 @@ export const voteOnPost = (postId, type) =>
 
 export const getMyVote = (postId) =>
   api.get(`/posts/${postId}/vote`);
+
+export const updatePost = (id, data) =>
+  api.put(`/posts/${id}`, data);
+
+export const deletePost = (id) =>
+  api.delete(`/posts/${id}`);

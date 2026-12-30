@@ -32,6 +32,10 @@ const Navbar = () => {
             <>
               <NotificationBell />
 
+              <Link to="/create-blog" className="create-blog-link">
+                + Create Blog
+              </Link>
+
               <Link to="/profile">
                 {user.username || "My Profile"}
               </Link>
