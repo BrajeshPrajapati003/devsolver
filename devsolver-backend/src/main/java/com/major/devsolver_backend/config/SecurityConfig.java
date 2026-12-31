@@ -35,13 +35,14 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/v3/api-docs/**",
-                                "/swagger-ui/**",
-                                "swagger-ui.html"
-                        ).permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
+
+                        // Public blog browsing
+                        .requestMatchers(HttpMethod.GET, "/api/posts", "/api/posts/*").permitAll()
+
+                        // Public tag retrieval
                         .requestMatchers(HttpMethod.GET, "/api/tags/**").permitAll()
+
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )
