@@ -40,8 +40,22 @@ const NotificationBell = () => {
     }
   };
 
-  useEffect(() => {
-    fetchUnreadCount();
+    useEffect(() => {
+    let isMounted = true;
+
+    getUnreadCount()
+      .then((response) => {
+        if (isMounted) {
+          setUnreadCount(response.data);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to fetch unread count:", error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // Toggle notification dropdown

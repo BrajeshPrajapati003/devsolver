@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { suggestTags, summarizeContent } from "../../../../api/aiApi";
 
 import "./CreateBlogForm.css";
 
@@ -23,6 +24,10 @@ const CreateBlogForm = ({ postId }) => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [aiLoading, setAiLoading] = useState(false);
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const [summary, setSummary] = useState("");
 
   useEffect(() => {
   if (!postId) return;
@@ -92,6 +97,66 @@ const CreateBlogForm = ({ postId }) => {
     }
   };
 
+  const handleSuggestTags = async () => {
+  if (!content.trim()) {
+    setError("Please write some blog content first.");
+    return;
+  }
+
+  try {
+    setAiLoading(true);
+    setError("");
+
+    const response = await suggestTags(content);
+
+    const suggestedTags = response.data.tags || [];
+
+    setTags((currentTags) => {
+      const combinedTags = [
+        ...currentTags,
+        ...suggestedTags.map((tag) => tag.trim().toLowerCase()),
+      ];
+
+      return [...new Set(combinedTags)].slice(0, 5);
+    });
+  } catch (err) {
+    console.error("AI tag suggestion failed:", err);
+
+    setError(
+      err.response?.data?.message ||
+      "Unable to generate tags. Please try again."
+    );
+  } finally {
+    setAiLoading(false);
+  }
+};
+
+  const handleSummarize = async () => {
+  if (!content.trim()) {
+    setError("Please write some blog content first.");
+    return;
+  }
+
+  try {
+    setSummaryLoading(true);
+    setError("");
+    setSummary("");
+
+    const response = await summarizeContent(content);
+
+    setSummary(response.data.summary || "");
+  } catch (err) {
+    console.error("AI summary generation failed:", err);
+
+    setError(
+      err.response?.data?.message ||
+      "Unable to generate summary. Please try again."
+    );
+  } finally {
+    setSummaryLoading(false);
+  }
+};
+
   const handlePublish = async () => {
     setError("");
 
@@ -159,7 +224,18 @@ navigate(`/blogs/${response.data.id}`);
           onChange={(e) => setContent(e.target.value)}
         />
 
-        <AITools />
+        <AITools
+          onSuggestTags={handleSuggestTags}
+          onSummarize={handleSummarize}
+          tagsLoading={aiLoading}
+          summaryLoading={summaryLoading}
+        />
+        {summary && (
+          <div className="ai-summary">
+            <h3>AI Generated Summary</h3>
+            <p>{summary}</p>
+          </div>
+        )}
 
         {error && (
           <p className="create-blog-error">{error}</p>

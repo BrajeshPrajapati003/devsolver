@@ -1,41 +1,33 @@
-import "./AITools.css";
 
+import "./AITools.css";
 import Button from "../../../../components/ui/Button/Button";
 
-const AITools = () => {
+const AITools = ({
+  onSuggestTags,
+  onSummarize,
+  tagsLoading,
+  summaryLoading,
+}) => {
   return (
     <section className="ai-tools">
-
-      <h3>🤖 AI Assistant</h3>
-
-      <p>
-        Let AI help improve your blog before publishing.
-      </p>
+      <h3>AI Assistant</h3>
+      <p>Let AI help improve your blog before publishing.</p>
 
       <div className="ai-buttons">
-
         <Button
-          text="Improve Writing"
+          text={tagsLoading ? "Generating..." : "Generate Tags"}
           variant="outline"
+          onClick={onSuggestTags}
+          disabled={tagsLoading || summaryLoading}
         />
 
         <Button
-          text="Summarize"
+          text={summaryLoading ? "Summarizing..." : "Summarize"}
           variant="outline"
+          onClick={onSummarize}
+          disabled={tagsLoading || summaryLoading}
         />
-
-        <Button
-          text="Generate Tags"
-          variant="outline"
-        />
-
-        <Button
-          text="Explain Code"
-          variant="outline"
-        />
-
       </div>
-
     </section>
   );
 };

@@ -36,7 +36,7 @@ const Navbar = () => {
                 + Create Blog
               </Link>
 
-              <Link to="/profile">
+              <Link to="/profile" className="profile-link">
                 {user.username || "My Profile"}
               </Link>
 

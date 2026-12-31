@@ -35,7 +35,28 @@
 
 .nav-buttons {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.25rem;
+  white-space: nowrap;
+}
+
+.nav-buttons a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.nav-buttons .create-blog-link {
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.nav-buttons .create-blog-link:hover {
+  color: var(--accent);
+}
+
+.nav-buttons .profile-link {
+  color: var(--text-secondary);
 }
 
 @media (max-width: 992px){
