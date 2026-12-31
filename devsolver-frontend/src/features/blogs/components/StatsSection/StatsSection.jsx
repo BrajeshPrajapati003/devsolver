@@ -1,39 +1,42 @@
+
+import { useEffect, useState } from "react";
 import "./StatsSection.css";
 
-const stats = [
-  {
-    number: "500+",
-    label: "Blogs",
-  },
-  {
-    number: "1K+",
-    label: "Developers",
-  },
-  {
-    number: "250+",
-    label: "Solutions",
-  },
-];
+import { getAllPosts } from "../../../../api/postApi";
 
 const StatsSection = () => {
+  const [totalBlogs, setTotalBlogs] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await getAllPosts({
+          page: 0,
+          size: 1,
+        });
+
+        setTotalBlogs(response.data.totalElements ?? 0);
+      } catch (error) {
+        console.error("Failed to fetch blog statistics:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  if (loading) {
+    return null;
+  }
+
   return (
     <div className="stats-section">
-
-      {stats.map((stat) => (
-
-        <div
-          key={stat.label}
-          className="stat-card"
-        >
-
-          <h2>{stat.number}</h2>
-
-          <p>{stat.label}</p>
-
-        </div>
-
-      ))}
-
+      <div className="stat-card">
+        <h2>{totalBlogs}</h2>
+        <p>Total Blogs</p>
+      </div>
     </div>
   );
 };
