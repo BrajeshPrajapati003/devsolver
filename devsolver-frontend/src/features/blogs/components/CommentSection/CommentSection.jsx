@@ -28,10 +28,34 @@ const CommentSection = ({ postId }) => {
   };
 
   useEffect(() => {
-    if (postId) {
-      fetchComments();
-    }
-  }, [postId]);
+  if (!postId) return;
+
+  let isMounted = true;
+
+  getComments(postId)
+    .then((response) => {
+      if (isMounted) {
+        setComments(response.data.content || []);
+        setError("");
+      }
+    })
+    .catch((err) => {
+      console.error("Failed to fetch comments:", err);
+
+      if (isMounted) {
+        setError("Unable to load comments.");
+      }
+    })
+    .finally(() => {
+      if (isMounted) {
+        setLoading(false);
+      }
+    });
+
+  return () => {
+    isMounted = false;
+  };
+}, [postId]);
 
   const handleCommentAdded = () => {
     fetchComments();

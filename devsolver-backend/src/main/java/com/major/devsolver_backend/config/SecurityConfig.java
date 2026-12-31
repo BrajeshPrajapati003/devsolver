@@ -43,6 +43,9 @@ public class SecurityConfig {
                         // Public tag retrieval
                         .requestMatchers(HttpMethod.GET, "/api/tags/**").permitAll()
 
+                        // Public statistics
+                        .requestMatchers(HttpMethod.GET, "/api/stats").permitAll()
+
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )
