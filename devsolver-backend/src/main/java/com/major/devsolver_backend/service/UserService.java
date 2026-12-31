@@ -17,6 +17,14 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.major.devsolver_backend.repository.VoteRepository;
+import com.major.devsolver_backend.repository.TagRepository;
+import com.major.devsolver_backend.entity.Tag;
+import com.major.devsolver_backend.entity.enums.VoteType;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -32,6 +40,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PostRepository postRepository;
+    private final VoteRepository voteRepository;
 
     // current user
     public UserResponse getCurrentUser() {
@@ -126,13 +135,31 @@ public class UserService {
 
     private PostResponse mapToPostResponse(Post post) {
 
-        return PostResponse.builder()
-                .id(post.getId())
-                .title(post.getTitle())
-                .content(post.getContent())
-                .author(post.getUser().getUsername())
-                .build();
-    }
+    Long upvotes = voteRepository.countByPostIdAndType(
+            post.getId(), VoteType.UPVOTE
+    );
+
+    Long downvotes = voteRepository.countByPostIdAndType(
+            post.getId(), VoteType.DOWNVOTE
+    );
+
+    Set<String> tagNames = post.getTags() == null
+            ? Set.of()
+            : post.getTags().stream()
+                    .map(Tag::getName)
+                    .collect(Collectors.toSet());
+
+    return PostResponse.builder()
+            .id(post.getId())
+            .title(post.getTitle())
+            .content(post.getContent())
+            .author(post.getUser().getUsername())
+            .upvotes(upvotes)
+            .downvotes(downvotes)
+            .tags(tagNames)
+            .aiSummary(post.getAiSummary())
+            .build();
+}
 
     private User getAuthenticatedUser(){
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

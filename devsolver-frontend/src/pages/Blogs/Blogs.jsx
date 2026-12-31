@@ -7,7 +7,7 @@ import "./Blogs.css";
 import MainLayout from "../../components/layout/MainLayout/MainLayout";
 import { EmptyState } from "../../components/ui";
 
-import { getAllPosts } from "../../api/postApi";
+import { getAllPosts, getAllTags } from "../../api/postApi";
 
 import BlogCard from "../../features/blogs/components/BlogCard/BlogCard";
 import SearchBar from "../../features/blogs/components/SearchBar/SearchBar";
@@ -16,14 +16,6 @@ import SortDropdown from "../../features/blogs/components/SortDropDown/SortDropd
 import FeaturedBlog from "../../features/blogs/components/FeaturedBlog/FeaturedBlog";
 import StatsSection from "../../features/blogs/components/StatsSection/StatsSection";
 
-const tags = [
-  "All",
-  "React",
-  "Spring Boot",
-  "JWT",
-  "Docker",
-  "Java",
-];
 
 const Blogs = () => {
   const navigate = useNavigate();
@@ -31,6 +23,7 @@ const Blogs = () => {
   const [search, setSearch] = useState("");
   const [selectedTag, setSelectedTag] = useState("All");
   const [sort, setSort] = useState("latest");
+  const [tags, setTags] = useState(["All"]);
 
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -72,6 +65,19 @@ const Blogs = () => {
 
     return () => clearTimeout(timer);
   }, [search, selectedTag, sort, page]);
+
+  useEffect(() => {
+  const fetchTags = async () => {
+    try {
+      const response = await getAllTags();
+      setTags(["All", ...(response.data || [])]);
+    } catch (error) {
+      console.error("Failed to fetch tags:", error);
+    }
+  };
+
+    fetchTags();
+  }, []);
 
   const handleSearchChange = (e) => {
     setSearch(e.target.value);
