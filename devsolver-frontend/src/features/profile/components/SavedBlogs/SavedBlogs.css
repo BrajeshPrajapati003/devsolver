@@ -1,0 +1,30 @@
+.saved-blogs {
+    margin-top: 50px;
+}
+
+.saved-blogs-header {
+    margin-bottom: 30px;
+}
+
+.saved-blogs-header h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.saved-blogs-header p {
+    color: var(--text-secondary);
+}
+
+.saved-blogs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+}
+
+.saved-blogs-empty {
+    padding: 60px;
+    text-align: center;
+    border: 1px dashed var(--border-color);
+    border-radius: 18px;
+    color: var(--text-secondary);
+}

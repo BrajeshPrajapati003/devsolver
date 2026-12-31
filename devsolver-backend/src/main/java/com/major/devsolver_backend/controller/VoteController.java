@@ -21,4 +21,11 @@ public class VoteController {
         return ResponseEntity.ok(voteService.vote(postId, type));
     }
 
+    @GetMapping
+    public ResponseEntity<VoteType> getMyVote(
+            @PathVariable Long postId
+    ) {
+        return ResponseEntity.ok(voteService.getMyVote(postId));
+    }
+
 }

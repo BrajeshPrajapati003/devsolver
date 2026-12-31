@@ -1,0 +1,61 @@
+.featured-blog{
+
+    background:linear-gradient(
+        135deg,
+        #1E293B,
+        #0F172A
+    );
+
+    border:1px solid var(--border-color);
+
+    border-radius:20px;
+
+    padding:45px;
+
+    margin-bottom:60px;
+
+}
+
+.featured-label{
+
+    display:inline-block;
+
+    color:#FACC15;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+.featured-blog h2{
+
+    font-size:2.3rem;
+
+    margin-bottom:18px;
+
+}
+
+.featured-blog p{
+
+    max-width:700px;
+
+    color:var(--text-secondary);
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+.featured-tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-bottom:30px;
+
+}

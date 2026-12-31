@@ -31,27 +31,33 @@ public class PostController {
 
 
     // Get (pagination + filtering)
+    
     @GetMapping
     public ResponseEntity<Page<PostResponse>> getPosts(
-            @RequestParam(required = false) Long userId, // filter by user id
-            @RequestParam(required = false) String tag, // filter by tag
-            @PageableDefault(
-                    size = 10,
-                    sort = "createdAt",
-                    direction = Sort.Direction.DESC
-            ) Pageable pageable
-    ){
-
-        if (userId != null){
-            return ResponseEntity.ok(postService.getPostsByUserId(userId, pageable));
-        }
-
-        if (tag != null){
-            return ResponseEntity.ok(postService.getPostsByTag(tag, pageable));
-        }
-
-        return ResponseEntity.ok(postService.getAllPosts(pageable));
+        @RequestParam(required = false) Long userId,
+        @RequestParam(required = false) String tag,
+        @RequestParam(required = false) String search,
+        @PageableDefault(
+                size = 10,
+                sort = "createdAt",
+                direction = Sort.Direction.DESC
+        ) Pageable pageable
+    ) {
+        if (userId != null) {
+            return ResponseEntity.ok(
+                postService.getPostsByUserId(userId, pageable)
+        );
     }
+
+    if (search != null || tag != null) {
+        return ResponseEntity.ok(
+                postService.searchPosts(search, tag, pageable)
+        );
+    }
+
+    return ResponseEntity.ok(postService.getAllPosts(pageable));
+}
+
 
     // get by id
     @GetMapping("/{id}")

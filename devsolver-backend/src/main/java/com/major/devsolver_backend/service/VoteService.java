@@ -3,6 +3,7 @@ package com.major.devsolver_backend.service;
 import com.major.devsolver_backend.entity.Post;
 import com.major.devsolver_backend.entity.User;
 import com.major.devsolver_backend.entity.Vote;
+import com.major.devsolver_backend.entity.enums.NotificationType;
 import com.major.devsolver_backend.entity.enums.VoteType;
 import com.major.devsolver_backend.exception.NotFoundException;
 import com.major.devsolver_backend.repository.PostRepository;
@@ -11,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import com.major.devsolver_backend.entity.enums.NotificationType;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +20,7 @@ public class VoteService {
 
     private final VoteRepository voteRepository;
     private final PostRepository postRepository;
+    private final NotificationService notificationService;
 
     public String vote(Long postId, VoteType type){
 
@@ -38,6 +41,16 @@ public class VoteService {
             }else{
                 vote.setType(type);
                 voteRepository.save(vote);
+
+                notificationService.createNotification(
+                        post.getUser(),
+                        user,
+                        post,
+                        type == VoteType.UPVOTE
+                                ? NotificationType.UPVOTE
+                                : NotificationType.DOWNVOTE
+                );
+
                 return "Vote updated!";
             }
         }
@@ -49,6 +62,16 @@ public class VoteService {
                 .build();
 
         voteRepository.save(newVote);
+
+        notificationService.createNotification(
+                post.getUser(),
+                user,
+                post,
+                type == VoteType.UPVOTE
+                        ? NotificationType.UPVOTE
+                        : NotificationType.DOWNVOTE
+        );
+
         return "Vote added!";
     }
 
@@ -60,5 +83,15 @@ public class VoteService {
 
         return (User) auth.getPrincipal();
     }
+
+    public VoteType getMyVote(Long postId) {
+
+    User user = getAuthenticatedUser();
+
+    return voteRepository
+            .findByUserIdAndPostId(user.getId(), postId)
+            .map(Vote::getType)
+            .orElse(null);
+}
 
 }

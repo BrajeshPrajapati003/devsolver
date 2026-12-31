@@ -5,6 +5,7 @@ import com.major.devsolver_backend.dto.CommentResponse;
 import com.major.devsolver_backend.entity.Comment;
 import com.major.devsolver_backend.entity.Post;
 import com.major.devsolver_backend.entity.User;
+import com.major.devsolver_backend.entity.enums.NotificationType;
 import com.major.devsolver_backend.exception.NotFoundException;
 import com.major.devsolver_backend.exception.UnauthorizedException;
 import com.major.devsolver_backend.repository.CommentRepository;
@@ -15,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import com.major.devsolver_backend.entity.enums.NotificationType;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -25,6 +27,7 @@ public class CommentService {
 
     private final CommentRepository commentRepository;
     private final PostRepository postRepository;
+    private final NotificationService notificationService;
 
     // Create comment
     public CommentResponse createComment(Long postId, CommentRequest dto){
@@ -41,6 +44,7 @@ public class CommentService {
                 .build();
 
         Comment saved = commentRepository.save(comment);
+        notificationService.createNotification(post.getUser(), user, post, NotificationType.COMMENT);
 
         return mapToCommentResponse(saved);
     }
@@ -63,7 +67,7 @@ public class CommentService {
             throw new UnauthorizedException("You cannot delete this comment!");
         }
 
-        commentRepository.save(comment);
+        commentRepository.delete(comment);
     }
 
     // Get comments for post
