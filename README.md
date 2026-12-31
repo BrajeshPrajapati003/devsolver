@@ -235,8 +235,27 @@ POST   /api/posts/{id}/bookmark  → Bookmark post
 
 ## 📌 Author
 
-Brajesh Prajapati  
-Backend Developer | Java | Spring Boot  
+## 👨‍💻 Project Contributors
+
+DevSolver is a collaborative full-stack development project.
+
+### 🔹 Brajesh Prajapati
+**Role:** Backend Developer
+
+**GitHub:** [BrajeshPrajapati003](https://github.com/BrajeshPrajapati003) Developed REST APIs using Spring Boot.
+- Implemented JWT authentication and authorization.
+- Designed backend business logic and database integration.
+
+### 🔹 Ankit Kumar Singh
+**Role:** Frontend Developer
+
+**GitHub:** [https://github.com/FRIEND_USERNAME](https://github.com/Space-N-Voyager)
+
+**Contributions:**
+- Developed the frontend using React.
+- Designed responsive UI components.
+- Integrated frontend functionality with backend APIs.
+- Implemented frontend navigation and user interactions.
 
 ---
 
