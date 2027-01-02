@@ -249,7 +249,7 @@ DevSolver is a collaborative full-stack development project.
 ### 🔹 Ankit Kumar Singh
 **Role:** Frontend Developer
 
-**GitHub:** [https://github.com/FRIEND_USERNAME](https://github.com/Space-N-Voyager)
+**GitHub:** [https://github.com/AnkitKumarSingh](https://github.com/Space-N-Voyager)
 
 **Contributions:**
 - Developed the frontend using React.
