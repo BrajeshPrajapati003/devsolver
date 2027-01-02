@@ -242,7 +242,8 @@ DevSolver is a collaborative full-stack development project.
 ### 🔹 Brajesh Prajapati
 **Role:** Backend Developer
 
-**GitHub:** [BrajeshPrajapati003](https://github.com/BrajeshPrajapati003) Developed REST APIs using Spring Boot.
+**GitHub:** [BrajeshPrajapati003](https://github.com/BrajeshPrajapati003) 
+- Developed REST APIs using Spring Boot.
 - Implemented JWT authentication and authorization.
 - Designed backend business logic and database integration.
 
