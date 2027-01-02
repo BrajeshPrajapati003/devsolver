@@ -23,11 +23,21 @@ api.interceptors.request.use(
 );
 
 // Handle unauthorized responses.
+// Handle unauthorized responses.
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      console.warn("Unauthorized request.");
+    const status = error.response?.status;
+    const requestUrl = error.config?.url || "";
+
+    const isAuthRequest =
+      requestUrl.includes("/auth/login") ||
+      requestUrl.includes("/auth/register");
+
+    const token = localStorage.getItem("token");
+
+    if (status === 401 && token && !isAuthRequest) {
+      window.dispatchEvent(new Event("auth:unauthorized"));
     }
 
     return Promise.reject(error);
