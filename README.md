@@ -242,7 +242,7 @@ DevSolver is a collaborative full-stack development project.
 ### 🔹 Brajesh Prajapati
 **Role:** Backend Developer
 
-**GitHub:** [BrajeshPrajapati003](https://github.com/BrajeshPrajapati003) 
+**GitHub:** [BrajeshPrajapati](https://github.com/BrajeshPrajapati003) 
 - Developed REST APIs using Spring Boot.
 - Implemented JWT authentication and authorization.
 - Designed backend business logic and database integration.
@@ -250,7 +250,7 @@ DevSolver is a collaborative full-stack development project.
 ### 🔹 Ankit Kumar Singh
 **Role:** Frontend Developer
 
-**GitHub:** [https://github.com/AnkitKumarSingh](https://github.com/Space-N-Voyager)
+**GitHub:** [Space-N-Voyager](https://github.com/Space-N-Voyager)
 
 **Contributions:**
 - Developed the frontend using React.
