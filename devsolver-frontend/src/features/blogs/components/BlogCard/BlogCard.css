@@ -79,25 +79,56 @@
     gap: 4px;
 }
 
-@media (max-width: 768px) {
 
+@media (max-width: 768px) {
     .blog-card {
-        padding: 20px;
+        padding: 18px;
+        gap: 18px;
+    }
+
+    .blog-content {
+        gap: 12px;
     }
 
     .blog-title {
-        font-size: 1.35rem;
+        font-size: 1.25rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .blog-excerpt {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    .blog-tags {
+        gap: 8px;
     }
 
     .blog-footer {
         flex-direction: column;
         align-items: flex-start;
+        gap: 14px;
     }
 
     .blog-meta {
         width: 100%;
-        justify-content: space-between;
+        justify-content: flex-start;
         flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .blog-card {
+        padding: 15px;
     }
 
+    .blog-title {
+        font-size: 1.15rem;
+    }
+
+    .blog-author {
+        gap: 10px;
+    }
 }
